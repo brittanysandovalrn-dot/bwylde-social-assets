@@ -16,6 +16,8 @@ Spec: `{"slides":[{"template":"quote-plum","fields":{"eyebrow":"Permission","hea
 
 Rich text: `*word*` becomes the Citron serif italic word. A final `.` or `?` becomes the Citron period. `\n` is a line break. The renderer refuses em/en dashes.
 
+Headlines wrap with `text-wrap:balance`, which helps the browser avoid a single stranded word but does not guarantee the break lands somewhere sensible. For any headline that has more than one sentence, or a natural clause boundary (a comma + "and"/"but", a dependent clause, etc.), add an explicit `\n` at that boundary when writing the spec, so the break reads as designed rather than as wherever the text happened to run out of room. Check this on every render: a line break that splits a short phrase (e.g. "my" / "body"), or lands mid-clause with no punctuation nearby, needs a manual `\n` and a re-render.
+
 ## Templates and fields
 - `cover`: eyebrow, headline, line, cta, counter
 - `body`: eyebrow, headline, number, title, text, counter

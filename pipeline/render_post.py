@@ -6,6 +6,11 @@ Spec:   {"slides":[{"template":"quote-plum","fields":{"eyebrow":"The pattern","h
 
 Rich text in headline-like fields: *word* becomes the Citron Instrument Serif italic word.
 A final "." or "?" becomes the Citron period. Use \\n for a line break. No em dashes.
+Headlines auto-wrap with text-wrap:balance, which helps but does not guarantee a clean
+break: for any headline with more than one sentence, or a clause boundary past the
+halfway point of the text, add an explicit \\n at that boundary so the break reads as
+designed rather than wherever the browser happened to run out of room. Don't rely on
+auto-wrap alone for multi-clause headlines.
 Templates and their fields: see TEMPLATES below (or README.md).
 """
 import sys, os, json, html, re, tempfile, shutil
@@ -48,7 +53,7 @@ body{background:#222;font-family:var(--body);color:var(--bone);-webkit-font-smoo
 .t{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--ink)}
 .t.story{height:1920px}
 .eyebrow{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--citron);font-weight:600}
-h1{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:1;font-variation-settings:"opsz" 96}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:1;font-variation-settings:"opsz" 96;text-wrap:balance}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--citron);font-size:1.08em}
 .dot{color:var(--citron)}
 .mark{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.04em}
@@ -59,7 +64,7 @@ h1{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height
 .foot{position:absolute;left:84px;right:84px;bottom:64px;display:flex;justify-content:space-between;align-items:center}
 .count{font-size:26px;color:var(--muted);font-weight:500}
 .pad{position:absolute;left:84px;right:84px;top:100px}
-.p{font-size:38px;line-height:1.42;color:var(--soft)}
+.p{font-size:38px;line-height:1.42;color:var(--soft);text-wrap:pretty}
 #cover h1{font-size:128px}
 #cover .stack{position:absolute;left:84px;right:84px;top:330px}
 #cover .card{position:absolute;left:84px;right:84px;bottom:190px;background:var(--card);border-radius:44px;padding:44px 48px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:30px}
