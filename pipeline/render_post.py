@@ -365,6 +365,38 @@ TEMPLATES = {
   "stat": (t_stat, 1350), "define": (t_define, 1350), "myth": (t_myth, 1350), "list": (t_list, 1350),
 }
 
+LETTER_CSS = '''
+.fb .in{left:110px;right:110px}
+.fb h1{font-size:94px;line-height:1.16;letter-spacing:-.012em;font-weight:700;text-align:center}
+.fb .by{justify-content:center}
+.fb .count{display:none}
+.fb .mark{font-size:0}
+.fb .mark::after{content:"@borntob.wylde";font-family:var(--serif);font-style:italic;font-size:32px;opacity:.85}
+'''
+VELVET_CSS = """
+:root{--ink:#10201D;--plum:#711C43;--emerald:#1E3D38;--bone:#F7EEDF;--citron:#E3B845}
+.fb.citron,.wh.citron,.th.citron{background:#10201D!important;color:#F7EEDF!important}
+.fb.citron .serif,.fb.citron .dot,.wh.citron .serif,.th.citron .serif,.th.citron .kicker{color:#E3B845!important}
+.fb.bone .dot{color:#C42672!important} .fb.bone,.wh.bone,.th.bone{color:#10201D}
+section.t::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.05),transparent 55%);z-index:0}
+.acc{position:absolute;left:0;right:0;top:0;height:14px;z-index:3}
+.acc.jade{background:#22A86C} .acc.fuchsia{background:#C42672} .acc.orange{background:#DE6B30} .acc.gold{background:linear-gradient(135deg,#F4DC8A,#E3B845,#B8892A)}
+"""
+
+
+FILL_CSS = """
+section.fill-jade.fill-jade.fill-jade{background:#22A86C!important;color:#10201D!important}
+section.fill-orange.fill-orange.fill-orange{background:#DE6B30!important;color:#10201D!important}
+section.fill-gold.fill-gold.fill-gold{background:linear-gradient(135deg,#F4DC8A,#E3B845 55%,#C99A33)!important;color:#10201D!important}
+section.fill-fuchsia.fill-fuchsia.fill-fuchsia{background:#C42672!important;color:#F7EEDF!important}
+section.fill-champagne.fill-champagne.fill-champagne{background:#F7EEDF!important;color:#10201D!important}
+section.fill-jade.fill-jade.fill-jade *,section.fill-orange.fill-orange.fill-orange *,section.fill-gold.fill-gold.fill-gold *,section.fill-champagne.fill-champagne.fill-champagne *{color:#10201D!important;border-color:#10201D!important}
+section.fill-fuchsia.fill-fuchsia.fill-fuchsia *{color:#F7EEDF!important;border-color:#F7EEDF!important}
+section.fill-gold.fill-gold.fill-gold .serif,section.fill-champagne.fill-champagne.fill-champagne .serif,section.fill-gold.fill-gold.fill-gold .dot,section.fill-champagne.fill-champagne.fill-champagne .dot{color:#711C43!important}
+section.fill-jade.fill-jade.fill-jade .serif,section.fill-orange.fill-orange.fill-orange .serif{color:#10201D!important}
+section.fill-gold.fill-gold.fill-gold .kicker,section.fill-gold.fill-gold.fill-gold .kicker *,section.fill-champagne.fill-champagne.fill-champagne .kicker,section.fill-champagne.fill-champagne.fill-champagne .kicker *{color:#711C43!important}
+"""
+
 FIT_JS = """() => { // shrink any [data-fit] heading until it fits its max height (px)
   const out=[];
   document.querySelectorAll('[data-fit]').forEach(el=>{const max=+el.dataset.fit;let fs=parseFloat(getComputedStyle(el).fontSize);
@@ -406,7 +438,14 @@ def main():
                 body_html = body_html[:_cut] + feral_strip(s['fields']['feral']) + body_html[_cut:]
             if s.get('grain') or s.get('fields', {}).get('grain'):
                 body_html = body_html.replace('<section class="', '<section class="grain ', 1)
-            page_html = f"<!doctype html><meta charset=utf-8><style>{CSS.replace('@@G1@@', _grain_url(_G1)).replace('@@G2@@', _grain_url(_G2))}</style>{body_html}"
+            if s.get('fill'):
+                body_html = body_html.replace('<section class="', f'<section class="fill-{s["fill"]} ', 1)
+            if spec.get('palette') == 'velvet' and s.get('accent'):
+                _cut = body_html.rfind('</section>')
+                body_html = body_html[:_cut] + f'<div class="acc {s["accent"]}"></div>' + body_html[_cut:]
+            _css = CSS.replace('@@G1@@', _grain_url(_G1)).replace('@@G2@@', _grain_url(_G2)) + (VELVET_CSS if spec.get('palette') == 'velvet' else '') + (LETTER_CSS if spec.get('letter') else '') + FILL_CSS
+            if s.get('h1'): _css += f"section h1{{font-size:{int(s['h1'])}px!important}}"
+            page_html = f"<!doctype html><meta charset=utf-8><style>{_css}</style>{body_html}"
             hp = os.path.join(work, f"s{i}.html"); open(hp, "w").write(page_html)
             pg = b.new_page(viewport={"width": 1080, "height": h}, device_scale_factor=1)
             pg.goto(f"file://{hp}"); pg.wait_for_timeout(900); pg.evaluate("document.fonts.ready")
