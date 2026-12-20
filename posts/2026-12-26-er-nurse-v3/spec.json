@@ -1,0 +1,70 @@
+{
+ "slides": [
+  {
+   "template": "thread-emerald",
+   "fields": {
+    "headline": "We have only survived as a species because we have been in connection with other *humans*.",
+    "tag": "1/7"
+   },
+   "grain": true,
+   "accent": "fuchsia",
+   "fill": "jade",
+   "h1": 104
+  },
+  {
+   "template": "thread-plum",
+   "fields": {
+    "headline": "I'll have been a nurse for 14 years in February.",
+    "tag": "2/7"
+   },
+   "grain": true,
+   "accent": "jade"
+  },
+  {
+   "template": "thread-citron",
+   "fields": {
+    "headline": "The needs are similar, but the patterns that present are different.\n\nEvery person has a response pattern that is unique, but they're all still rooted in the same *need*.",
+    "tag": "3/7"
+   },
+   "grain": true,
+   "accent": "fuchsia"
+  },
+  {
+   "template": "thread-bone",
+   "fields": {
+    "headline": "What I have learned most about how people actually cope:",
+    "tag": "4/7"
+   },
+   "grain": true,
+   "accent": "orange"
+  },
+  {
+   "template": "thread-citron",
+   "fields": {
+    "headline": "Every person's external patterns of the way they cope all come back to the exact same *thing*.",
+    "tag": "5/7"
+   },
+   "grain": true,
+   "accent": "gold"
+  },
+  {
+   "template": "thread-citron",
+   "fields": {
+    "headline": "Even in these zombie movies, it starts off with one person, and they go trying to find other people to build their *group*.",
+    "tag": "6/7"
+   },
+   "grain": true,
+   "accent": "fuchsia"
+  },
+  {
+   "template": "thread-bone",
+   "fields": {
+    "headline": "We cannot seek connection with others if we are not connected to *self*.",
+    "tag": "7/7"
+   },
+   "grain": true,
+   "accent": "orange"
+  }
+ ],
+ "palette": "velvet"
+}
