@@ -436,7 +436,8 @@ def main():
             if s.get('fields', {}).get('feral'):
                 _cut = body_html.rfind('</section>')
                 body_html = body_html[:_cut] + feral_strip(s['fields']['feral']) + body_html[_cut:]
-            if s.get('grain') or s.get('fields', {}).get('grain'):
+            # Grain is off unless forced: Instagram/TikTok recompression turns the noise into blocky squares.
+            if s.get('grain') == 'force' or s.get('fields', {}).get('grain') == 'force':
                 body_html = body_html.replace('<section class="', '<section class="grain ', 1)
             if s.get('fill'):
                 body_html = body_html.replace('<section class="', f'<section class="fill-{s["fill"]} ', 1)

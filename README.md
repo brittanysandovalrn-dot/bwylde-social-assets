@@ -33,7 +33,7 @@ Headlines wrap with `text-wrap:balance`, which helps the browser avoid a single 
 - `thread-plum`, `thread-emerald`, `thread-bone`, `thread-citron`, `thread-ink`: headline (use `\n\n` for paragraph breaks inside a slide), optional kicker (bold accent line under the text, good for the payoff slide), tag (use "n/9" counters). Medium text, vertically centered.
 - `full-plum`, `full-emerald`, `full-bone`, `full-citron`, `full-ink`: headline, tag. One big sentence per slide, vertically centered. Keep it to about 22 words or less; the renderer shrinks long text to fit.
 - `whisper-plum`, `whisper-emerald`, `whisper-bone`, `whisper-citron`, `whisper-ink`: headline, tag (use "n/12" counters). Small italic serif, vertically centered in open space, one thought per slide, about 8 to 22 words.
-- Any slide can add `"grain": true` next to `template` and `fields` for a soft paper-grain texture. Default it on for `thread-*` and `whisper-*`; optional elsewhere.
+- Paper grain is OFF (Dec 20, 2026). Platform recompression (TikTok photo posts especially) turns the grain into blocky squares on the gradient backgrounds. `"grain": true` is now ignored; only `"grain": "force"` adds it. To clean grain out of slides that were already rendered with it: `python3 pipeline/degrain.py in.jpg out.jpg` (keeps text and the accent bar, smooths the background back to the plain gradient).
 
 ## Public image URL
 `https://raw.githubusercontent.com/brittanysandovalrn-dot/bwylde-social-assets/main/posts/<folder>/slide-N.jpg`
